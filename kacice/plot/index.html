@@ -109,6 +109,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
   <div class="calc">
     <div class="presets" role="group" aria-label="Готові варіанти">
       <button type="button" data-p="plan">План з чату</button>
+      <button type="button" data-p="ua">Українська бригада</button>
       <button type="button" data-p="low">Мінімум</button>
       <button type="button" data-p="mid">Середній</button>
       <button type="button" data-p="high">Максимум</button>
@@ -118,7 +119,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
     <div class="sliders">
       <div class="sl"><label for="s-plot">Ціна ділянки <b id="o-plot"></b></label><input type="range" id="s-plot" min="60000" max="150000" step="1000"><div class="hint">Оголошення 95k (OLX) / 99k (агентство). Реальні угоди поруч ~95–110 zł/m².</div></div>
       <div class="sl"><label for="s-sale">Ціна продажу дому <b id="o-sale"></b></label><input type="range" id="s-sale" min="400000" max="1200000" step="5000"><div class="hint">Реалістично 650–800k. Нові мурові доми в гміні просять 880–940k.</div></div>
-      <div class="sl"><label for="s-m2">Дім під ключ, zł за m² <b id="o-m2"></b></label><input type="range" id="s-m2" min="1500" max="9000" step="50"><div class="hint">Разом з плитою, інсталяціями, тепловим насосом, оздобленням і ПДВ 8%. Ринок 2026: 4 200–7 000.</div></div>
+      <div class="sl"><label for="s-m2">Каркасний дім, zł за m² <b id="o-m2"></b></label><input type="range" id="s-m2" min="1500" max="9000" step="50"><div class="hint">Разом з плитою, інсталяціями, тепловим насосом, оздобленням і ПДВ 8%. Ринок 2026: 4 200–7 000.</div></div>
       <div class="sl"><label for="s-area">Площа дому, m² <b id="o-area"></b></label><input type="range" id="s-area" min="60" max="160" step="1"><div class="hint">Корисна площа. Дім на продаж будують зі звичайним дозволом.</div></div>
     </div>
 
@@ -147,8 +148,56 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
     </details>
   </div>
 
-  <h2>Чому дім під ключ коштує 5 500 zł/m², а не 1 900</h2>
-  <div class="card">
+  <h2>Скільки реально коштує каркасний дім</h2>
+  <div class="card scroll" style="padding:4px 14px 10px">
+    <table>
+      <thead><tr><th>Хто будує і що входить</th><th class="num">zł/m²</th><th class="num">110 m²</th></tr></thead>
+      <tbody>
+        <tr><td>План з чату: 50–55k USD (курс NBP 21.12.2026: 4,142)</td><td class="num">1 880–2 070</td><td class="num">207–228k</td></tr>
+        <tr><td>Українська фірма в Україні: коробка (каркас, дах, вікна)</td><td class="num">1 550–2 000</td><td class="num">170–220k</td></tr>
+        <tr><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
+        <tr><td>Польська фірма: стан deweloperski (без підлог, ванної, фарбування)</td><td class="num">4 000–5 900</td><td class="num">440–650k</td></tr>
+        <tr><td><b>Українська бригада в Польщі, під ключ, усе включено</b> (оцінка)</td><td class="num"><b>4 000–5 000</b></td><td class="num"><b>440–550k</b></td></tr>
+        <tr><td><b>Польська фірма під ключ, усе включено</b> (медіана ~7 600)</td><td class="num"><b>5 400–8 600</b></td><td class="num"><b>590–945k</b></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin:8px 0 0">«Усе включено» = плита, інсталяції, тепловий насос, вентиляція, оздоблення, ПДВ 8%. Без комунікацій і двору (вони окремо в калькуляторі).</p>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <details>
+      <summary><span class="t">Польські фірми: приклади з цінами</span><span class="chip warn">16 пропозицій</span></summary>
+      <div class="body scroll">
+        <table>
+          <thead><tr><th>Фірма, модель</th><th class="num">m²</th><th class="num">Ціна</th><th class="num">zł/m²</th><th>Що входить</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://dompodmiastem.pl/cennik/" target="_blank" rel="noopener">Dom Pod Miastem, Limba P100</a></td><td class="num">100</td><td class="num">570k</td><td class="num">5 700</td><td>плита, вентиляція з рекуперацією, електрична тепла підлога, проєкт. Без теплового насоса і підключень. До 15 тижнів, по всій Польщі.</td></tr>
+            <tr><td><a href="https://dompodmiastem.pl/cennik/" target="_blank" rel="noopener">Dom Pod Miastem, Wierzba N112</a></td><td class="num">111</td><td class="num">638k</td><td class="num">5 730</td><td>те саме</td></tr>
+            <tr><td><a href="https://konszewiczdomy.pl/projekty/domy-od-70-do-120-m2/z600" target="_blank" rel="noopener">Konszewicz, Klon / Z376</a></td><td class="num">103–105</td><td class="num">475–483k</td><td class="num">~4 600</td><td>deweloperski: плита та інсталяції є; джерело тепла й оздоблення не вказані</td></tr>
+            <tr><td><a href="https://boryhome.pl/malopolskie/domy-szkieletowe-tarnow/" target="_blank" rel="noopener">Bory Home (Tarnów), Bory One 104</a></td><td class="num">104</td><td class="num">від 350k</td><td class="num">від 3 380</td><td>плита і тепловий насос з deweloperski; ціна «від», стан не підтверджено</td></tr>
+            <tr><td><a href="https://postawmy.pl/p/vigo-dom" target="_blank" rel="noopener">VIGO DOM, Clever 111</a></td><td class="num">105</td><td class="num">750k</td><td class="num">7 143</td><td>під ключ; плита й опалення не вказані</td></tr>
+            <tr><td><a href="https://www.drewhome.com.pl/domy-szkieletowe-malopolska/" target="_blank" rel="noopener">DrewHome</a></td><td class="num">—</td><td class="num">—</td><td class="num">«від 2 800»</td><td>реклама «під ключ» без списку робіт; не вірити без кошторису</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary><span class="t">Українські фірми і бригади: ціни і що з ними не так</span><span class="chip warn">13 фірм</span></summary>
+      <div class="body">
+        <p>Ціни для будови в Україні (бачили на сайтах): <a href="https://kbk.lviv.ua/price/" target="_blank" rel="noopener">KBK Львів</a> — 17 000 / 29 800 / 39 800 грн за m² (≈ 1 556 / 2 727 / 3 642 zł) за три стадії. <a href="https://servus.ua/ua/" target="_blank" rel="noopener">Servus</a> пише про 400+ домів у ЄС, зокрема в Польщі; дім 100 m² під ключ ≈ $60k (≈ 2 485 zł/m²) — але це ціна для України. Жодна українська фірма не публікує ціну для будови в Польщі: тільки «за запитом».</p>
+        <p>Бригади в Польщі: тільки монтаж каркаса 150–280 zł/m² (робота). Фірма з Pomorskie на OLX: 191,5k за 115 m² (≈ 1 665 zł/m²) — це коробка з фундаментом і проєктом, всередині не готово. Це найближче до цифри з чату.</p>
+        <p><b>Чого немає в 50–55k USD:</b> інсталяції (40–60k), тепловий насос (30–45k), внутрішнє оздоблення (90–150k), житло і дорога бригади (20–40k).</p>
+        <p><b>Пастки:</b></p>
+        <ul>
+          <li><b>Набір з України:</b> мито 2,7% (або 0% з сертифікатом походження EUR.1 — не перевірено) і ПДВ на імпорт 23%. Польська фірма бере лише 8%.</li>
+          <li><b>Деревина:</b> несуча деревина має бути класу C24 з маркуванням CE. Без цього керівник будови може не підписати.</li>
+          <li><b>Документи:</b> потрібен польський проєкт, дозвіл і польський керівник будови. Український проєкт не підходить.</li>
+          <li><b>Легальність бригади:</b> або польський роботодавець + повідомлення в уряд праці, або відрядження з дозволом типу C. За нелегальну роботу штраф може отримати і замовник.</li>
+          <li><b>Без фактур</b> не можна відняти витрати для PIT при продажу (повзунок «без фактур» у калькуляторі).</li>
+          <li><b>Гарантія:</b> покупцю ти відповідаєш 5 років (rękojmia). Гарантію української фірми важко вимагати.</li>
+        </ul>
+        <p><b>Що спитати в друга Діми:</b> письмовий список робіт: чи була плита, тепловий насос, оздоблення всередині, фактури, і в якому році.</p>
+      </div>
+    </details>
     <details>
       <summary><span class="t">Каркас дешевший тільки у стінах, а стіни — мала частина дому</span><span class="chip warn">головне</span></summary>
       <div class="body">
@@ -157,16 +206,16 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
       </div>
     </details>
     <details>
-      <summary><span class="t">210k zł (50–55k USD) за 110 m² — це ціна коробки</span><span class="chip bad">дірка</span></summary>
+      <summary><span class="t">207–228k zł (50–55k USD) за 110 m² — це ціна коробки</span><span class="chip bad">дірка</span></summary>
       <div class="body">
-        <p>210 000 / 110 m² ≈ 1 900 zł/m². Ціни каркасу в 2026: коробка (стан surowy) 2 500–4 000 zł/m², стан deweloperski 4 000–6 000, під ключ 5 500–8 000 (timberframe.pl). Середнє під ключ 6 410 zł/m², у Кракові 7 500 (cenauslug.pl, 10 пропозицій). Дім 100 m² під ключ 540–630k (budowypodklucz.pl). Мінімум 6 000 під ключ (kb.pl).</p>
+        <p>50–55k USD × 4,142 = 207–228k zł; / 110 m² ≈ 1 900–2 070 zł/m². Ціни каркасу в 2026: коробка (стан surowy) 2 500–4 000 zł/m², стан deweloperski 4 000–6 000, під ключ 5 500–8 000 (timberframe.pl). Середнє під ключ 6 410 zł/m², у Кракові 7 500 (cenauslug.pl, 10 пропозицій). Дім 100 m² під ключ 540–630k (budowypodklucz.pl). Мінімум 6 000 під ключ (kb.pl).</p>
         <p>Дешеві пропозиції часто не включають: фундаментну плиту (40–70k), тепловий насос (30–50k, без нього дім не пройде норми енергії WT2021), вентиляцію, підключення, проєкт, кухню.</p>
       </div>
     </details>
     <details>
       <summary><span class="t">Коли 50–55k USD може бути правдою</span><span class="chip good">перевір</span></summary>
       <div class="body">
-        <p>Якщо будує своя бригада без фірми, простий дім-«стодола», дешеве оздоблення, і частину робіт робиш сам. Тоді реально ~3 000–4 200 zł/m². Але робота без фактур не зменшує PIT при продажу (див. повзунок «без фактур»).</p>
+        <p>Як коробка: фірма з Pomorskie бере 191,5k за 115 m² (коробка + фундамент + проєкт, без оздоблення всередині). Як дім під ключ — тільки якщо своя бригада, простий дім-«стодола», дешеве оздоблення, і частину робіт робиш сам. Тоді реально ~3 000–4 200 zł/m². Але робота без фактур не зменшує PIT при продажу (див. повзунок «без фактур»).</p>
         <p>Найкраще: попроси в будівельника письмовий список, що входить у ціну. Потім постав його ціну в калькулятор і додай те, чого в ній немає.</p>
       </div>
     </details>
@@ -371,6 +420,7 @@ var LINES = [
 ];
 var PRESETS = {
   plan: { plot: 95000, sale: 525000, m2: 1909, area: 110, cash: 0, note: "Тільки те, що було в чаті: дім 210k, ділянка з оформленням, продаж ~525k. Інших статей у плані не було." },
+  ua:   { plot: 95000, sale: 750000, m2: 4500, area: 110, cash: 0, col: 3, reservePct: 10, note: "Бригада з України легально, з фактурами; плита, інсталяції, тепловий насос і оздоблення включені (оцінка 4 000–5 000 zł/m²). Решта статей — мінімум. Продаж 750k." },
   low:  { plot: 95000, sale: 750000, m2: 4200, area: 110, cash: 0, note: "Свій контроль будови, проста форма дому, базове оздоблення. Продаж 750k." },
   mid:  { plot: 95000, sale: 750000, m2: 5500, area: 110, cash: 0, note: "Генпідрядник, стандартне оздоблення. Продаж 750k." },
   high: { plot: 95000, sale: 750000, m2: 7000, area: 110, cash: 0, note: "Ціни підрядників біля Кракова, добре оздоблення. Продаж 750k." }
@@ -449,12 +499,13 @@ function render() {
 }
 
 function apply(name) {
-  var p = PRESETS[name], col = name === "plan" ? null : { low: 3, mid: 4, high: 5 }[name];
+  var p = PRESETS[name], col = name === "plan" ? null : p.col || { low: 3, mid: 4, high: 5 }[name];
   $("s-plot").value = p.plot; $("s-sale").value = p.sale; $("s-m2").value = p.m2; $("s-area").value = p.area; $("s-cash").value = p.cash;
   LINES.forEach(function (l) {
     var v = col ? l[col] : (["notary", "survey", "mswia"].indexOf(l[0]) >= 0 ? l[4] : 0);
     $("i-" + l[0]).value = v;
   });
+  if (p.reservePct !== undefined) $("i-reservePct").value = p.reservePct;
   $("t-pit").checked = true; $("t-vat").checked = false;
   document.querySelectorAll(".presets button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.p === name)); });
   $("presetNote").textContent = p.note;
