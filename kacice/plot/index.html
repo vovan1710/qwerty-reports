@@ -143,7 +143,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
           <div class="sl"><label for="s-cash">Частка будівельних робіт без фактур <b id="o-cash"></b></label><input type="range" id="s-cash" min="0" max="60" step="5"><div class="hint">Ці гроші не можна відняти для PIT, тому податок більший.</div></div>
         </div>
         <p class="muted small">Відсотки з кредиту не зменшують PIT при продажу, тому рядок «Кредит і утримання» не віднімається. ПДВ-ризик порахований спрощено: 8/108 від ціни продажу, PIT 19% з решти.</p>
-        <button type="button" class="reset" id="reset">Повернути «Середній»</button>
+        <button type="button" class="reset" id="reset">Повернути «Українська бригада»</button>
       </div>
     </details>
   </div>
@@ -514,8 +514,8 @@ function apply(name) {
 
 document.querySelectorAll(".presets button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.p); }); });
 document.querySelectorAll(".calc input").forEach(function (i) { i.addEventListener("input", function () { document.querySelectorAll(".presets button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); $("presetNote").textContent = "Твої цифри."; render(); }); });
-$("reset").addEventListener("click", function () { apply("mid"); });
-apply("mid");
+$("reset").addEventListener("click", function () { apply("ua"); });
+apply("ua");
 
 document.querySelectorAll("button.proof").forEach(function (b) { b.addEventListener("click", function () { $(b.dataset.d).showModal(); }); });
 document.querySelectorAll("dialog").forEach(function (d) {
