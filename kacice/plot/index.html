@@ -60,6 +60,9 @@ dialog .close { float: right; border: 1px solid var(--line); background: var(--b
 ol.check li { margin: 6px 0 }
 footer { color: var(--muted); font-size: 13px; margin-top: 30px }
 
+.optbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 10px 0 0 !important }
+.optbar + .tiles { margin-top: 4px }
+[hidden] { display: none !important }
 /* calculator */
 .calc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
@@ -90,7 +93,7 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
 .more { margin: 8px 0 2px }
 tr.hl td { background: var(--goodbg) } tr.odd td { color: var(--muted) }
 td.nw { white-space: nowrap }
-@media (max-width: 620px) { #pt th, #pt td, #ht th, #ht td { padding: 6px 3px; font-size: 12.5px } .maps, .sliders { grid-template-columns: 1fr } h1 { font-size: 19px } .tile .v { font-size: 19px } .items input[type=number] { width: 92px } .items .rng { display: none } }
+@media (max-width: 620px) { .optbar { flex-wrap: nowrap !important; overflow-x: auto } .optbar button { white-space: nowrap; flex: none } #pt th, #pt td, #ht th, #ht td { padding: 6px 3px; font-size: 12.5px } .maps, .sliders { grid-template-columns: 1fr } h1 { font-size: 19px } .tile .v { font-size: 19px } .items input[type=number] { width: 92px } .items .rng { display: none } }
 </style>
 </head>
 <body>
@@ -100,27 +103,42 @@ td.nw { white-space: nowrap }
 </header>
 
 <main>
+  <div class="optbar presets" role="group" aria-label="Варіант будови">
+    <button type="button" data-p="kb">Karpaty Bud + доставка</button>
+    <button type="button" data-p="plan">План з чату</button>
+    <button type="button" data-p="ua">Українська бригада</button>
+    <button type="button" data-p="low">Мінімум</button>
+    <button type="button" data-p="mid">Середній</button>
+    <button type="button" data-p="high">Максимум</button>
+  </div>
   <div class="tiles">
     <div class="tile good"><div class="k">Ціна ділянки</div><div class="v">95 000 zł</div><div class="n">111 zł/m² · реальні угоди за 2 роки: сусідня 95, села ~113 · чесна ціна</div></div>
-    <div class="tile bad"><div class="k">Витрати з Karpaty Bud</div><div class="v">≈ 1,01 млн zł</div><div class="n">108 m², з доставкою. Інші варіанти 0,63–0,91 млн. У плані з чату ~350k</div></div>
+    <div class="tile" id="t-cost"><div class="k">Витрати разом</div><div class="v"></div><div class="n"></div></div>
     <div class="tile warn"><div class="k">Ймовірна ціна продажу</div><div class="v">650–800k zł</div><div class="n">новий каркасний дім 110 m² під ключ у Kacice</div></div>
-    <div class="tile bad"><div class="k">Результат з Karpaty Bud</div><div class="v">≈ −260k zł</div><div class="n">при продажу за 750k. Плюс (до ~+135k) є тільки в найдешевшому варіанті</div></div>
+    <div class="tile" id="t-net"><div class="k">Чистий прибуток</div><div class="v"></div><div class="n"></div></div>
   </div>
 
-  <div class="verdict">
-    <b>Висновок:</b> ділянка нормальна, і будувати на ній можна. Але з Karpaty Bud угода в мінусі. Їхня ціна $54k за дім 108 m² — це пакет «Каркас» (фундамент, каркас, дах, без вікон), а не готовий дім. Їхній «під ключ» коштує ≈ 556k zł, і в ньому ще немає підлог, плитки, фарбування і сантехніки. З доставкою, ПДВ і оздобленням виходить ≈ 1,01 млн zł. Угода працює тільки, якщо є реальна пропозиція «все включено» близько 4 000–4 500 zł/m² і продаж за 750k+.
+  <div class="verdict" data-for="kb">
+    <b>Висновок:</b> з Karpaty Bud угода в мінусі. Їхня ціна $54k за дім 108 m² — це пакет «Каркас» (фундамент, каркас, дах, без вікон), а не готовий дім. Їхній «під ключ» коштує ≈ 556k zł, і в ньому ще немає підлог, плитки, фарбування і сантехніки. З доставкою, ПДВ і оздобленням уся угода виходить ≈ 1,01 млн zł.
+  </div>
+  <div class="verdict" data-for="plan">
+    <b>Висновок:</b> на папері плюс ≈ 174k zł, але так рахувати не можна. 210k за дім — це ціна коробки, а не готового дому. Ще в плані немає комунікацій, проєкту, керівника будови, резерву і витрат на продаж. Реально вся угода коштує від ≈ 630k zł, а не ~310–350k.
+  </div>
+  <div class="verdict" data-for="ua">
+    <b>Висновок:</b> тут є плюс, але він малий: ≈ 46k zł. Якщо бригада візьме 5 000 zł/m² замість 4 500, прибутку вже не буде. Ціна 4 500 — моя оцінка, а не пропозиція. Реальна фірма (Karpaty Bud) виходить значно дорожче. Потрібна письмова ціна «все включено».
+  </div>
+  <div class="verdict" data-for="low">
+    <b>Висновок:</b> найкращий результат, ≈ +94k zł, але тільки якщо ти сам ведеш будову. 4 200 zł/m² нижче за всі польські ціни «під ключ», які я знайшов (від ~5 400). Без своєї перевіреної бригади на цю ціну не розраховуй.
+  </div>
+  <div class="verdict" data-for="mid">
+    <b>Висновок:</b> мінус ≈ 158k zł. Звичайна польська фірма під ключ (5 500 zł/m²) коштує більше, ніж дім тут дає при продажу. Щоб вийти в нуль, треба продати більш ніж за 900k. Для дому біля колії це мало ймовірно.
+  </div>
+  <div class="verdict" data-for="high">
+    <b>Висновок:</b> великий мінус, ≈ 457k zł. Ціни підрядників біля Кракова (7 000 zł/m²) не підходять для цієї ділянки. Цей варіант варто відкинути.
   </div>
 
   <h2>Калькулятор</h2>
   <div class="calc">
-    <div class="presets" role="group" aria-label="Готові варіанти">
-      <button type="button" data-p="kb">Karpaty Bud + доставка</button>
-      <button type="button" data-p="plan">План з чату</button>
-      <button type="button" data-p="ua">Українська бригада</button>
-      <button type="button" data-p="low">Мінімум</button>
-      <button type="button" data-p="mid">Середній</button>
-      <button type="button" data-p="high">Максимум</button>
-    </div>
     <p class="muted small" id="presetNote" style="margin:-4px 0 12px"></p>
 
     <div class="sliders">
@@ -150,32 +168,32 @@ td.nw { white-space: nowrap }
           <div class="sl"><label for="s-cash">Частка будівельних робіт без фактур <b id="o-cash"></b></label><input type="range" id="s-cash" min="0" max="60" step="5"><div class="hint">Ці гроші не можна відняти для PIT, тому податок більший.</div></div>
         </div>
         <p class="muted small">Відсотки з кредиту не зменшують PIT при продажу, тому рядок «Кредит і утримання» не віднімається. ПДВ-ризик порахований спрощено: 8/108 від ціни продажу, PIT 19% з решти.</p>
-        <button type="button" class="reset" id="reset">Повернути «Karpaty Bud + доставка»</button>
+        <button type="button" class="reset" id="reset">Повернути цифри варіанта</button>
       </div>
     </details>
   </div>
 
-  <h2>Скільки реально коштує каркасний дім</h2>
+  <h2>Дім: скільки він коштує в цьому варіанті</h2>
   <div class="card scroll" style="padding:4px 14px 10px">
     <table>
       <thead><tr><th>Хто будує і що входить</th><th class="num">zł/m²</th><th class="num">108–110 m²</th></tr></thead>
       <tbody>
-        <tr class="hl"><td><b>Karpaty Bud «Мечта», 108 m²: «Каркас»</b> (фундамент, каркас, дах; без вікон і утеплення)</td><td class="num">2 065</td><td class="num">223k</td></tr>
-        <tr class="hl"><td><b>Karpaty Bud «Мечта»: «Каркас +»</b> (плюс утеплення, фасад, вікна, двері)</td><td class="num">3 547</td><td class="num">383k</td></tr>
-        <tr class="hl"><td><b>Karpaty Bud «Мечта»: «Під ключ»</b> (плюс електрика, електрокотел, труби, гіпсокартон)</td><td class="num">5 149</td><td class="num">556k</td></tr>
-        <tr class="hl"><td><b>Те саме в Польщі, готове для життя</b> (плюс доставка, ПДВ, насос, оздоблення; оцінка)</td><td class="num"><b>~7 300</b></td><td class="num"><b>~793k</b></td></tr>
-        <tr><td>План з чату: 50–55k USD (курс NBP 21.12.2026: 4,142)</td><td class="num">1 880–2 070</td><td class="num">207–228k</td></tr>
-        <tr><td>Українська фірма в Україні: коробка (каркас, дах, вікна)</td><td class="num">1 550–2 000</td><td class="num">170–220k</td></tr>
-        <tr><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
-        <tr><td>Польська фірма: стан deweloperski (без підлог, ванної, фарбування)</td><td class="num">4 000–5 900</td><td class="num">440–650k</td></tr>
-        <tr><td><b>Українська бригада в Польщі, під ключ, усе включено</b> (оцінка)</td><td class="num"><b>4 000–5 000</b></td><td class="num"><b>440–550k</b></td></tr>
-        <tr><td><b>Польська фірма під ключ, усе включено</b> (медіана ~7 600)</td><td class="num"><b>5 400–8 600</b></td><td class="num"><b>590–945k</b></td></tr>
+        <tr data-for="kb plan" class="hl"><td><b>Karpaty Bud «Мечта», 108 m²: «Каркас»</b> (фундамент, каркас, дах; без вікон і утеплення)</td><td class="num">2 065</td><td class="num">223k</td></tr>
+        <tr data-for="kb" class="hl"><td><b>Karpaty Bud «Мечта»: «Каркас +»</b> (плюс утеплення, фасад, вікна, двері)</td><td class="num">3 547</td><td class="num">383k</td></tr>
+        <tr data-for="kb" class="hl"><td><b>Karpaty Bud «Мечта»: «Під ключ»</b> (плюс електрика, електрокотел, труби, гіпсокартон)</td><td class="num">5 149</td><td class="num">556k</td></tr>
+        <tr data-for="kb" class="hl"><td><b>Те саме в Польщі, готове для життя</b> (плюс доставка, ПДВ, насос, оздоблення; оцінка)</td><td class="num"><b>~7 300</b></td><td class="num"><b>~793k</b></td></tr>
+        <tr data-for="plan"><td>План з чату: 50–55k USD (курс NBP 21.12.2026: 4,142)</td><td class="num">1 880–2 070</td><td class="num">207–228k</td></tr>
+        <tr data-for="plan ua"><td>Українська фірма в Україні: коробка (каркас, дах, вікна)</td><td class="num">1 550–2 000</td><td class="num">170–220k</td></tr>
+        <tr data-for="ua"><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
+        <tr data-for="low mid high"><td>Польська фірма: стан deweloperski (без підлог, ванної, фарбування)</td><td class="num">4 000–5 900</td><td class="num">440–650k</td></tr>
+        <tr data-for="ua plan"><td><b>Українська бригада в Польщі, під ключ, усе включено</b> (оцінка)</td><td class="num"><b>4 000–5 000</b></td><td class="num"><b>440–550k</b></td></tr>
+        <tr data-for="low mid high"><td><b>Польська фірма під ключ, усе включено</b> (медіана ~7 600)</td><td class="num"><b>5 400–8 600</b></td><td class="num"><b>590–945k</b></td></tr>
       </tbody>
     </table>
-    <p class="muted small" style="margin:8px 0 0">«Усе включено» = плита, інсталяції, тепловий насос, вентиляція, оздоблення, ПДВ 8%. Без комунікацій і двору (вони окремо в калькуляторі).</p>
+    <p class="muted small" data-for="plan ua low mid high" style="margin:8px 0 0">«Усе включено» = плита, інсталяції, тепловий насос, вентиляція, оздоблення, ПДВ 8%. Без комунікацій і двору (вони окремо в калькуляторі).</p>
   </div>
   <div class="card" style="margin-top:10px">
-    <details>
+    <details data-for="kb" data-open="kb">
       <summary><span class="t">Karpaty Bud: звідки «$54k за дім» і чого там немає</span><span class="chip bad">головне</span></summary>
       <div class="body">
         <p>На головній сторінці, під заголовком «Дом под ключ», стоїть «Мечта» за 2 437 540 грн. Це ≈ $54k, майже точно цифра з чату. Але на <a href="https://karpatybud.com.ua/ru/proektu/mechta/" target="_blank" rel="noopener">сторінці проєкту</a> видно: це пакет «Каркас», без вікон, утеплення і фасаду. «Під ключ» той самий дім коштує 6 077 500 грн (≈ $134k).</p>
@@ -192,7 +210,7 @@ td.nw { white-space: nowrap }
         <button class="proof" data-d="d-kb">Показати доказ</button>
       </div>
     </details>
-    <details>
+    <details data-for="low mid high" data-open="mid high">
       <summary><span class="t">Польські фірми: приклади з цінами</span><span class="chip warn">16 пропозицій</span></summary>
       <div class="body scroll">
         <table>
@@ -208,13 +226,9 @@ td.nw { white-space: nowrap }
         </table>
       </div>
     </details>
-    <details>
-      <summary><span class="t">Українські фірми і бригади: ціни і що з ними не так</span><span class="chip warn">13 фірм</span></summary>
+    <details data-for="kb ua" data-open="kb ua">
+      <summary><span class="t">Дім або бригада з України: 6 пасток</span><span class="chip bad">критично</span></summary>
       <div class="body">
-        <p>Ціни для будови в Україні (бачили на сайтах): <a href="https://kbk.lviv.ua/price/" target="_blank" rel="noopener">KBK Львів</a> — 17 000 / 29 800 / 39 800 грн за m² (≈ 1 556 / 2 727 / 3 642 zł) за три стадії. <a href="https://servus.ua/ua/" target="_blank" rel="noopener">Servus</a> пише про 400+ домів у ЄС, зокрема в Польщі; дім 100 m² під ключ ≈ $60k (≈ 2 485 zł/m²) — але це ціна для України. Жодна українська фірма не публікує ціну для будови в Польщі: тільки «за запитом».</p>
-        <p>Бригади в Польщі: тільки монтаж каркаса 150–280 zł/m² (робота). Фірма з Pomorskie на OLX: 191,5k за 115 m² (≈ 1 665 zł/m²) — це коробка з фундаментом і проєктом, всередині не готово. Це найближче до цифри з чату.</p>
-        <p><b>Чого немає в 50–55k USD:</b> інсталяції (40–60k), тепловий насос (30–45k), внутрішнє оздоблення (90–150k), житло і дорога бригади (20–40k).</p>
-        <p><b>Пастки:</b></p>
         <ul>
           <li><b>Набір з України:</b> мито 2,7% (або 0% з сертифікатом походження EUR.1 — не перевірено) і ПДВ на імпорт 23%. Польська фірма бере лише 8%.</li>
           <li><b>Деревина:</b> несуча деревина має бути класу C24 з маркуванням CE. Без цього керівник будови може не підписати.</li>
@@ -223,24 +237,44 @@ td.nw { white-space: nowrap }
           <li><b>Без фактур</b> не можна відняти витрати для PIT при продажу (повзунок «без фактур» у калькуляторі).</li>
           <li><b>Гарантія:</b> покупцю ти відповідаєш 5 років (rękojmia). Гарантію української фірми важко вимагати.</li>
         </ul>
+      </div>
+    </details>
+    <details data-for="low" data-open="low">
+      <summary><span class="t">Що треба, щоб вийшло 4 200 zł/m²</span><span class="chip bad">критично</span></summary>
+      <div class="body">
+        <ul>
+          <li><b>Ти сам ведеш будову:</b> шукаєш людей, купуєш матеріали, контролюєш кожен етап.</li>
+          <li><b>Простий дім:</b> форма «стодола», рівний дах, без балконів і складних кутів.</li>
+          <li><b>Базове оздоблення:</b> без дорогої плитки, дверей і сантехніки.</li>
+          <li><b>Усі роботи з фактурами.</b> Без них більший податок при продажу.</li>
+        </ul>
+        <p>Якщо ціна зросте до 5 000 zł/m², прибуток майже зникне. Перевір це повзунком.</p>
+      </div>
+    </details>
+    <details data-for="ua">
+      <summary><span class="t">Українські фірми і бригади: які в них ціни</span><span class="chip warn">13 фірм</span></summary>
+      <div class="body">
+        <p>Ціни для будови в Україні (бачили на сайтах): <a href="https://kbk.lviv.ua/price/" target="_blank" rel="noopener">KBK Львів</a> — 17 000 / 29 800 / 39 800 грн за m² (≈ 1 556 / 2 727 / 3 642 zł) за три стадії. <a href="https://servus.ua/ua/" target="_blank" rel="noopener">Servus</a> пише про 400+ домів у ЄС, зокрема в Польщі; дім 100 m² під ключ ≈ $60k (≈ 2 485 zł/m²) — але це ціна для України. Жодна українська фірма не публікує ціну для будови в Польщі: тільки «за запитом».</p>
+        <p>Бригади в Польщі: тільки монтаж каркаса 150–280 zł/m² (робота). Фірма з Pomorskie на OLX: 191,5k за 115 m² (≈ 1 665 zł/m²) — це коробка з фундаментом і проєктом, всередині не готово. Це найближче до цифри з чату.</p>
+        <p><b>Чого немає в найдешевших цінах (50–55k USD за дім):</b> інсталяції (40–60k), тепловий насос (30–45k), внутрішнє оздоблення (90–150k), житло і дорога бригади (20–40k).</p>
         <p><b>Що спитати в друга Діми:</b> письмовий список робіт: чи була плита, тепловий насос, оздоблення всередині, фактури, і в якому році.</p>
       </div>
     </details>
-    <details>
+    <details data-for="plan low mid high">
       <summary><span class="t">Каркас дешевший тільки у стінах, а стіни — мала частина дому</span><span class="chip warn">головне</span></summary>
       <div class="body">
         <p>Дерев'яний каркас замінює тільки стіни. Стіни — це приблизно 15–20% ціни дому. Решта коштує однаково для каркасу і для блоків: фундамент, дах, вікна, двері, електрика, вода, каналізація, опалення, вентиляція, підлога, ванна, кухня, оздоблення.</p>
         <p>Тому каркас зазвичай дешевший лише на 5–15% і швидший у будові. Але не вдвічі чи втричі.</p>
       </div>
     </details>
-    <details>
+    <details data-for="plan" data-open="plan">
       <summary><span class="t">207–228k zł (50–55k USD) за 110 m² — це ціна коробки</span><span class="chip bad">дірка</span></summary>
       <div class="body">
         <p>50–55k USD × 4,142 = 207–228k zł; / 110 m² ≈ 1 900–2 070 zł/m². Ціни каркасу в 2026: коробка (стан surowy) 2 500–4 000 zł/m², стан deweloperski 4 000–6 000, під ключ 5 500–8 000 (timberframe.pl). Середнє під ключ 6 410 zł/m², у Кракові 7 500 (cenauslug.pl, 10 пропозицій). Дім 100 m² під ключ 540–630k (budowypodklucz.pl). Мінімум 6 000 під ключ (kb.pl).</p>
         <p>Дешеві пропозиції часто не включають: фундаментну плиту (40–70k), тепловий насос (30–50k, без нього дім не пройде норми енергії WT2021), вентиляцію, підключення, проєкт, кухню.</p>
       </div>
     </details>
-    <details>
+    <details data-for="plan" data-open="plan">
       <summary><span class="t">Коли 50–55k USD може бути правдою</span><span class="chip good">перевір</span></summary>
       <div class="body">
         <p>Як коробка: фірма з Pomorskie бере 191,5k за 115 m² (коробка + фундамент + проєкт, без оздоблення всередині). Як дім під ключ — тільки якщо своя бригада, простий дім-«стодола», дешеве оздоблення, і частину робіт робиш сам. Тоді реально ~3 000–4 200 zł/m². Але робота без фактур не зменшує PIT при продажу (див. повзунок «без фактур»).</p>
@@ -258,7 +292,7 @@ td.nw { white-space: nowrap }
         <button class="proof" data-d="d-map">Показати доказ</button>
       </div>
     </details>
-    <details>
+    <details open>
       <summary><span class="t">Прямо біля залізниці, ~8–10 м від колії</span><span class="chip bad">ризик</span></summary>
       <div class="body">
         <p>Шум і вібрація; покупці платять менше. Закон також вимагає ставити дім не ближче 10 м від території залізниці і 20 м від осі крайньої колії (ст. 53 закону про залізничний транспорт). Ділянка ~55 м завдовжки до дороги, тому дім поміщається з боку дороги. Але лінію забудови треба перевірити у wypis.</p>
@@ -342,7 +376,7 @@ td.nw { white-space: nowrap }
         <p>Медіана в оголошеннях: нові готові ~8 500 zł/m² (15 домів), коробки ~4 800 zł/m². Реальні угоди на 5–10% нижче. Kacice на ~10 км далі від Кракова, ніж Kocmyrzów чи Iwanowice, і стоїть біля колії. А за каркасні доми покупці часто дають менше. Звідси 650–800k за каркасний дім 110 m² там.</p>
       </div>
     </details>
-    <details>
+    <details data-for="plan">
       <summary><span class="t">Приклад із чату — не каркас і не під ключ</span><span class="chip warn">не порівнюваний</span></summary>
       <div class="body">
         <p>Pietrzejowice, 559k: керамічні блоки (Porotherm), відкрита коробка, здача 31.03.2027. Готовий він коштував би набагато більше. Каркасних домів з ділянкою поруч у продажу немає, тому прямого порівняння немає.</p>
@@ -361,9 +395,9 @@ td.nw { white-space: nowrap }
   <div class="verdict" style="margin:0 0 10px">
     <b>Проєкт обов'язковий у будь-якому разі.</b> І для zgłoszenie, і для дозволу, і навіть для дому до 70 m². Без нього будувати не можна.
     <ul style="margin:8px 0 0; padding-left:20px">
-      <li><b>Хто робить:</b> проєктант із польською ліцензією. Проєкт Karpaty Bud сам по собі не підходить, за ним треба зробити польський.</li>
-      <li><b>Скільки коштує:</b> ~5–16k zł (оцінка). У калькуляторі стоїть мінімум, 5k. Для дому з України може вийти дорожче, бо це не готовий польський проєкт.</li>
-      <li><b>Що ще треба:</b> мапа для проєкту 2–3k, геологія ґрунту 1,5–3k, керівник будови 6–15k. Усе це вже є в калькуляторі.</li>
+      <li><b>Хто робить:</b> проєктант із польською ліцензією. <span data-for="kb">Проєкт Karpaty Bud сам по собі не підходить, за ним треба зробити польський.</span><span data-for="ua">Український проєкт не підходить, потрібен польський.</span><span data-for="plan low mid high">Можна взяти готовий польський проєкт і адаптувати його до ділянки.</span></li>
+      <li><b>Скільки коштує:</b> ~5–16k zł (оцінка). <span data-for="kb ua low">У калькуляторі стоїть мінімум, 5k.</span><span data-for="mid">У калькуляторі стоїть 9k.</span><span data-for="high">У калькуляторі стоїть 16k.</span><span data-for="plan"><b>У плані з чату проєкту немає взагалі.</b></span><span data-for="kb"> Для дому з України може вийти дорожче, бо це не готовий польський проєкт.</span></li>
+      <li><b>Що ще треба:</b> мапа для проєкту 2–3k, геологія ґрунту 1,5–3k, керівник будови 6–15k. <span data-for="kb ua low mid high">Усе це вже є в калькуляторі.</span><span data-for="plan"><b>У плані з чату цього теж немає.</b></span></li>
       <li><b>Перепродаж:</b> через zgłoszenie з проєктом дім можна будувати одразу на продаж. Лишаються тільки податки.</li>
     </ul>
   </div>
@@ -371,7 +405,7 @@ td.nw { white-space: nowrap }
     <details>
       <summary><span class="t">«Дім до 70 m²» без формальностей: нам не підходить. Але є інший шлях без дозволу</span><span class="chip warn">стосується нас</span></summary>
       <div class="body">
-        <p><b>У чому проблема.</b> Не в розмірі: «Мечта» має 7,1 × 9,1 м ≈ 65 m² забудови і 2 поверхи, тобто розмір проходить. Проблема в заяві. Ти підписуєш, що будуєш <b>для власного житла</b>. За неправдиву заяву — від 6 місяців до 8 років (ст. 233 KK).</p>
+        <p><b>У чому проблема.</b> Не в розмірі. <span data-for="kb">«Мечта» має 7,1 × 9,1 м ≈ 65 m² забудови і 2 поверхи, тобто розмір проходить.</span><span data-for="plan ua low mid high">Дім 110 m² на два поверхи може вміститися в 70 m² забудови.</span> Проблема в заяві. Ти підписуєш, що будуєш <b>для власного житла</b>. За неправдиву заяву — від 6 місяців до 8 років (ст. 233 KK).</p>
         <p><b>Чи стосується це нас?</b> Так. План — купити, збудувати, продати. Тобто умова не виконана вже в день підпису.</p>
         <p><b>Чи можна взагалі продати такий дім?</b> Так, закон продаж не забороняє і строку не ставить. Якщо людина справді будувала для себе, а потім життя змінилося, це нормально. Але швидкий продаж після будови виглядає як доказ, що заява була неправдива.</p>
         <p><b>Що ще може піти не так:</b> нотаріус може відмовити в угоді, а нагляд (PINB) може почати справу про самобуд. Юристи тут сперечаються. Судового рішення саме про такий продаж я не знайшов.</p>
@@ -388,7 +422,7 @@ td.nw { white-space: nowrap }
           </tbody>
         </table></div>
         <p><b>Умова для zgłoszenie:</b> вплив дому (obszar oddziaływania) не виходить за межі ділянки. Це перевіряє проєктант. Дім має бути окремо стоячий і за планом гміни (MPZP).</p>
-        <p><b>Висновок:</b> шлях «до 70 m²» економить лише ~6–15k zł і 21 день. Ризик не вартий цього. У калькуляторі керівник будови вже врахований.</p>
+        <p><b>Висновок:</b> шлях «до 70 m²» економить лише ~6–15k zł і 21 день. Ризик не вартий цього. <span data-for="kb ua low mid high">У калькуляторі керівник будови вже врахований.</span></p>
         <p class="muted small">Джерела: <a href="https://api.sejm.gov.pl/eli/acts/DU/2026/524/text/O/D20260524.pdf" target="_blank" rel="noopener">Prawo budowlane, Dz.U. 2026 poz. 524</a> (ст. 29 ust. 1 pkt 1 і 1a, ст. 30 ust. 2a pkt 6, ust. 4b, 5 і 5j–5k, ст. 33 ust. 2, ст. 42) · <a href="https://www.mecenasodnieruchomosci.pl/blog/dom-do-70-m2-bez-pozwolenia" target="_blank" rel="noopener">розбір юриста, 11.2026</a> · <a href="https://www.blog.ongeo.pl/sprzedaz-domu-do-70-m2" target="_blank" rel="noopener">позиція нотаріуса</a>. Перед подачею спитай проєктанта або юриста.</p>
       </div>
     </details>
@@ -400,7 +434,7 @@ td.nw { white-space: nowrap }
       <summary><span class="t">Продаж до 5 років: 19% PIT з прибутку; рахуються тільки витрати з фактурою</span><span class="chip warn">PIT</span></summary>
       <div class="body"><p>5 років рахують від кінця року купівлі ділянки. Роботу, оплачену готівкою без фактури, оподатковують так, ніби це прибуток.</p></div>
     </details>
-    <details>
+    <details open>
       <summary><span class="t">«Збудував, щоб продати» можуть визнати бізнесом: +8% ПДВ з ціни</span><span class="chip bad">ПДВ</span></summary>
       <div class="body"><p>Податкова (KIS) бачить діяльність з ПДВ, коли приватна особа будує, щоб продати (напр. інтерпретація 0113-KDIPT1-2.4012.555.2024.4.KT). З 800k це ~59k ПДВ плюс PIT як для бізнесу. До будови варто взяти свою податкову інтерпретацію (40 zł).</p></div>
     </details>
@@ -414,8 +448,11 @@ td.nw { white-space: nowrap }
   <div class="card" style="padding:8px 14px">
     <ol class="check">
       <li><b>Wypis i wyrys z MPZP</b> на 451/1 з гміни: символ зони, лінія забудови, відстань від колії.</li>
-      <li><b>Проєктант із польською ліцензією</b>: покажи йому wypis і дім Karpaty Bud. Спитай, чи пройде через zgłoszenie і скільки коштує польський проєкт.</li>
-      <li><b>Письмова пропозиція від Karpaty Bud</b> з доставкою в Kacice: що входить, ПДВ, тепловий насос, оздоблення, деревина C24 з CE.</li>
+      <li><b>Проєктант із польською ліцензією</b>: покажи йому wypis і план дому. Спитай, чи пройде через zgłoszenie і скільки коштує польський проєкт.</li>
+      <li data-for="plan"><b>Письмовий список, що входить у 50–55k USD</b>: плита, вікна, тепловий насос, інсталяції, оздоблення.</li>
+      <li data-for="ua"><b>Письмова ціна від бригади</b> «все включено»: плита, тепловий насос, оздоблення, фактури, деревина C24 з CE, легальна робота в Польщі.</li>
+      <li data-for="low mid high"><b>Письмова ціна від 2–3 польських фірм</b>: плита, тепловий насос, інсталяції, оздоблення, ПДВ 8%.</li>
+      <li data-for="kb"><b>Письмова пропозиція від Karpaty Bud</b> з доставкою в Kacice: що входить, ПДВ, тепловий насос, оздоблення, деревина C24 з CE.</li>
       <li><b>Земельна книга (KW) і клас землі</b>: власник, іпотеки, сервітути. Сусідні ділянки в реєстрі ще сільгоспземля (R); якщо 451/1 має клас ґрунту I–III, спитати в starostwo, чи потрібне рішення про виключення і плата.</li>
       <li><b>Умови підключення</b>: Tauron (світло), ZGKiM Słomniki (вода); тест ґрунту для очисної станції.</li>
       <li><b>Чи потрібен дозвіл MSWiA</b> і <b>податкова інтерпретація</b> щодо PIT/ПДВ.</li>
@@ -552,6 +589,14 @@ var PRESETS = {
   mid:  { plot: 95000, sale: 750000, m2: 5500, area: 110, cash: 0, note: "Генпідрядник, стандартне оздоблення. Продаж 750k." },
   high: { plot: 95000, sale: 750000, m2: 7000, area: 110, cash: 0, note: "Ціни підрядників біля Кракова, добре оздоблення. Продаж 750k." }
 };
+var NAMES = { kb: "Karpaty Bud + доставка", plan: "План з чату", ua: "Українська бригада", low: "Мінімум", mid: "Середній", high: "Максимум" };
+var cur = "kb";
+// Show only the parts that belong to the chosen option and open its key details
+function showOption(name) {
+  var has = function (v) { return v.split(" ").indexOf(name) >= 0; };
+  document.querySelectorAll("[data-for]").forEach(function (e) { e.hidden = !has(e.dataset.for); });
+  document.querySelectorAll("details[data-open]").forEach(function (e) { e.open = has(e.dataset.open); });
+}
 var COLORS = { "Ділянка": "#2f81f7", "Дім": "#bf8700", "Доставка з України": "#0e8a9c", "Комунікації і двір": "#1a7f37", "Проєкт і нагляд": "#8250df", "Продаж": "#cf222e" };
 var $ = function (id) { return document.getElementById(id); };
 var fmt = function (n) { return Math.round(n).toLocaleString("uk-UA").replace(/ /g, " ") + " zł"; };
@@ -621,12 +666,17 @@ function render() {
   tile("r-net", fmt(r.net), (roi >= 0 ? "+" : "") + roi.toFixed(0) + "% на вкладені гроші", r.net >= 100000 ? "good" : r.net >= 0 ? "warn" : "bad");
   var be = breakEven();
   tile("r-be", be ? fmt(Math.ceil(be / 1000) * 1000) : "—", null, be && be <= sale ? "good" : "bad");
+  var mln = r.cost >= 1e6 ? (r.cost / 1e6).toLocaleString("uk-UA", { maximumFractionDigits: 2 }) + " млн zł" : k(r.cost) + " zł";
+  tile("t-cost", "≈ " + mln, NAMES[cur] + " · разом з ділянкою", r.net >= 0 ? "" : "bad");
+  tile("t-net", (r.net >= 0 ? "≈ +" : "≈ −") + k(Math.abs(r.net)) + " zł", "при продажу за " + k(sale) + (cur === "plan" ? " · на папері, витрати неповні" : ""), cur === "plan" ? "warn" : r.net >= 100000 ? "good" : r.net >= 0 ? "warn" : "bad");
   var bar = "", leg = "";
   for (var key in r.g) { if (!r.g[key]) continue; var p = r.cost ? r.g[key] / r.cost * 100 : 0; bar += "<span title='" + key + ": " + fmt(r.g[key]) + "' style='width:" + p + "%;background:" + COLORS[key] + "'></span>"; leg += "<span><i style='background:" + COLORS[key] + "'></i>" + key + " " + k(r.g[key]) + "</span>"; }
   $("bar").innerHTML = bar; $("legend").innerHTML = leg;
 }
 
 function apply(name) {
+  if (name !== cur || !apply.ready) { showOption(name); apply.ready = true; }
+  cur = name;
   var p = PRESETS[name], col = name === "plan" ? null : p.col || { low: 3, mid: 4, high: 5 }[name];
   $("s-plot").value = p.plot; $("s-sale").value = p.sale; $("s-m2").value = p.m2; $("s-area").value = p.area; $("s-cash").value = p.cash;
   LINES.forEach(function (l) {
@@ -643,8 +693,8 @@ function apply(name) {
 }
 
 document.querySelectorAll(".presets button").forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.p); }); });
-document.querySelectorAll(".calc input").forEach(function (i) { i.addEventListener("input", function () { document.querySelectorAll(".presets button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); $("presetNote").textContent = "Твої цифри."; render(); }); });
-$("reset").addEventListener("click", function () { apply("kb"); });
+document.querySelectorAll(".calc input").forEach(function (i) { i.addEventListener("input", function () { $("presetNote").textContent = "Твої цифри. Текст на сторінці — для варіанта «" + NAMES[cur] + "»."; render(); }); });
+$("reset").addEventListener("click", function () { apply(cur); });
 apply("kb");
 
 document.querySelectorAll("button.proof").forEach(function (b) { b.addEventListener("click", function () { $(b.dataset.d).showModal(); }); });
