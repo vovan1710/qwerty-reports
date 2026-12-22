@@ -118,6 +118,7 @@ td.nw { white-space: nowrap }
     <button type="button" data-p="ua">Інша укр. бригада з Польщі</button>
     <button type="button" data-p="uad">Інша укр. бригада з доставкою</button>
     <button type="button" data-p="pl">Польська фірма (найдешевша)</button>
+    <button type="button" data-p="own">Свій</button>
   </div>
   <div class="tiles">
     <div class="tile good"><div class="k">Ціна ділянки</div><div class="v">95 000 zł</div><div class="n">111 zł/m² · реальні угоди за 2 роки: сусідня 95, села ~113 · чесна ціна</div></div>
@@ -139,6 +140,10 @@ td.nw { white-space: nowrap }
     <b>Висновок:</b> мінус ≈ 165k zł. Для прикладу взято Bory Home, дім 104 m² за 549 900 zł: плита, інсталяції, тепловий насос і вентиляція вже в ціні. Це найдешевша польська пропозиція з повним списком робіт, яку я знайшов. Без підлог, плитки, фарбування і сантехніки.
   </div>
 
+  <div class="verdict" data-for="own">
+    <b>Твій варіант:</b> постав нижче свою ціну за m² і площу. Ціна має бути «все включено»: плита, інсталяції, тепловий насос, оздоблення і ПДВ. Доставку з України сюди не додано.
+  </div>
+
   <h2>Калькулятор</h2>
   <div class="calc">
     <p class="muted small" id="presetNote" style="margin:-4px 0 12px"></p>
@@ -146,7 +151,7 @@ td.nw { white-space: nowrap }
     <div class="sliders">
       <div class="sl"><label for="s-plot">Ціна ділянки <b id="o-plot"></b></label><input type="range" id="s-plot" min="60000" max="150000" step="1000"><div class="hint">Оголошення 95k (OLX) / 99k (агентство). Реальні угоди: сусідня 95 zł/m², села ~113.</div></div>
       <div class="sl"><label for="s-sale">Ціна продажу дому <b id="o-sale"></b></label><input type="range" id="s-sale" min="400000" max="1200000" step="5000"><div class="hint">Реалістично 650–800k. Нові мурові доми в гміні просять 880–940k.</div></div>
-      <div class="sl"><label for="s-m2">Каркасний дім, zł за m² <b id="o-m2"></b></label><input type="range" id="s-m2" min="1500" max="9000" step="10"><div class="hint" id="h-m2"></div></div>
+      <div class="sl" data-for="own"><label for="s-m2">Каркасний дім, zł за m² <b id="o-m2"></b></label><input type="range" id="s-m2" min="1500" max="9000" step="10"><div class="hint">Разом з плитою, інсталяціями, тепловим насосом, оздобленням і ПДВ 8%.</div></div>
       <div class="sl"><label for="s-area">Площа дому, m² <b id="o-area"></b></label><input type="range" id="s-area" min="60" max="160" step="1"><div class="hint">Корисна площа. Дім на продаж: zgłoszenie з проєктом або дозвіл, не шлях «до 70 m²».</div></div>
     </div>
 
@@ -183,18 +188,18 @@ td.nw { white-space: nowrap }
   </div>
 
   <h2>Дім: що важливо знати</h2>
-  <div class="card scroll" data-for="ua uad pl" style="padding:4px 14px 10px">
+  <div class="card scroll" data-for="ua uad pl own" style="padding:4px 14px 10px">
     <table>
       <thead><tr><th>Для порівняння: хто будує і що входить</th><th class="num">за 1 m²</th><th class="num">за весь дім</th></tr></thead>
       <tbody>
         <tr data-for="uad"><td>Українська фірма в Україні: коробка (каркас, дах, вікна)</td><td class="num">1 550–2 000</td><td class="num">170–220k</td></tr>
-        <tr data-for="uad"><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
-        <tr data-for="pl"><td>Польська фірма: стан deweloperski (без підлог, ванної, фарбування)</td><td class="num">4 000–5 900</td><td class="num">440–650k</td></tr>
-        <tr data-for="ua uad"><td><b>Українська бригада в Польщі, під ключ, усе включено</b> (оцінка)</td><td class="num"><b>4 000–5 000</b></td><td class="num"><b>440–550k</b></td></tr>
-        <tr data-for="pl"><td><b>Польська фірма під ключ, усе включено</b> (медіана ~7 700)</td><td class="num"><b>6 400–8 600</b></td><td class="num"><b>705–945k</b></td></tr>
+        <tr data-for="uad own"><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
+        <tr data-for="pl own"><td>Польська фірма: стан deweloperski (без підлог, ванної, фарбування)</td><td class="num">4 000–5 900</td><td class="num">440–650k</td></tr>
+        <tr data-for="ua uad own"><td><b>Українська бригада в Польщі, під ключ, усе включено</b> (оцінка)</td><td class="num"><b>4 000–5 000</b></td><td class="num"><b>440–550k</b></td></tr>
+        <tr data-for="pl own"><td><b>Польська фірма під ключ, усе включено</b> (медіана ~7 700)</td><td class="num"><b>6 400–8 600</b></td><td class="num"><b>705–945k</b></td></tr>
       </tbody>
     </table>
-    <p class="muted small" data-for="ua uad pl" style="margin:8px 0 0">«Усе включено» = плита, інсталяції, тепловий насос, вентиляція, оздоблення, ПДВ 8%. Без комунікацій і двору (вони окремо в калькуляторі).</p>
+    <p class="muted small" data-for="ua uad pl own" style="margin:8px 0 0">«Усе включено» = плита, інсталяції, тепловий насос, вентиляція, оздоблення, ПДВ 8%. Без комунікацій і двору (вони окремо в калькуляторі).</p>
   </div>
   <div class="card" style="margin-top:10px">
     <details data-for="kb" data-open="kb">
@@ -232,7 +237,7 @@ td.nw { white-space: nowrap }
         <button class="proof" data-d="d-bory">Показати доказ</button>
       </div>
     </details>
-    <details data-for="pl">
+    <details data-for="pl own">
       <summary><span class="t">Польські фірми: приклади з цінами</span><span class="chip warn">16 пропозицій</span></summary>
       <div class="body scroll">
         <table>
@@ -261,7 +266,7 @@ td.nw { white-space: nowrap }
         </ul>
       </div>
     </details>
-    <details data-for="ua uad" data-open="ua">
+    <details data-for="ua uad own" data-open="ua">
       <summary><span class="t">Українські фірми і бригади: які в них ціни</span><span class="chip warn">13 фірм</span></summary>
       <div class="body">
         <p>Ціни для будови в Україні (бачили на сайтах): <a href="https://kbk.lviv.ua/price/" target="_blank" rel="noopener">KBK Львів</a> — 17 000 / 29 800 / 39 800 грн за m² (≈ 1 556 / 2 727 / 3 642 zł) за три стадії. <a href="https://servus.ua/ua/" target="_blank" rel="noopener">Servus</a> пише про 400+ домів у ЄС, зокрема в Польщі; дім 100 m² під ключ ≈ $60k (≈ 2 485 zł/m²) — але це ціна для України. Жодна українська фірма не публікує ціну для будови в Польщі: тільки «за запитом».</p>
@@ -384,7 +389,7 @@ td.nw { white-space: nowrap }
   <div class="verdict" style="margin:0 0 10px">
     <b>Проєкт обов'язковий у будь-якому разі.</b> І для zgłoszenie, і для дозволу, і навіть для дому до 70 m². Без нього будувати не можна.
     <ul style="margin:8px 0 0; padding-left:20px">
-      <li><b>Хто робить:</b> проєктант із польською ліцензією. <span data-for="kb">Проєкт Karpaty Bud сам по собі не підходить, за ним треба зробити польський.</span><span data-for="ua uad">Український проєкт не підходить, потрібен польський.</span><span data-for="pl">Проєкт дає Bory Home; його треба адаптувати до ділянки (≈ 6 000 zł за їхнім списком).</span></li>
+      <li><b>Хто робить:</b> проєктант із польською ліцензією. <span data-for="kb">Проєкт Karpaty Bud сам по собі не підходить, за ним треба зробити польський.</span><span data-for="ua uad">Український проєкт не підходить, потрібен польський.</span><span data-for="own">Можна взяти готовий польський проєкт і адаптувати його до ділянки.</span><span data-for="pl">Проєкт дає Bory Home; його треба адаптувати до ділянки (≈ 6 000 zł за їхнім списком).</span></li>
       <li><b>Скільки коштує:</b> ~5–16k zł (оцінка). У калькуляторі стоїть мінімум, 5k.<span data-for="kb uad"> Для дому з України може вийти дорожче, бо це не готовий польський проєкт.</span></li>
       <li><b>Що ще треба:</b> мапа для проєкту 2–3k, геологія ґрунту 1,5–3k, керівник будови 6–15k. Усе це вже є в калькуляторі.</li>
       <li><b>Перепродаж:</b> через zgłoszenie з проєктом дім можна будувати одразу на продаж. Лишаються тільки податки.</li>
@@ -394,7 +399,7 @@ td.nw { white-space: nowrap }
     <details>
       <summary><span class="t">«Дім до 70 m²» без формальностей: нам не підходить. Але є інший шлях без дозволу</span><span class="chip warn">стосується нас</span></summary>
       <div class="body">
-        <p><b>У чому проблема.</b> Не в розмірі. <span data-for="kb">«Мечта» має 7,1 × 9,1 м ≈ 65 m² забудови і 2 поверхи, тобто розмір проходить.</span><span data-for="ua uad">Дім 110 m² на два поверхи може вміститися в 70 m² забудови.</span><span data-for="pl">Дім на два поверхи може вміститися в 70 m² забудови. А дім Bory Home (121,5 m²) не вміщується, тож для нього цей шлях закритий відразу.</span> Проблема в заяві. Ти підписуєш, що будуєш <b>для власного житла</b>. За неправдиву заяву — від 6 місяців до 8 років (ст. 233 KK).</p>
+        <p><b>У чому проблема.</b> Не в розмірі. <span data-for="kb">«Мечта» має 7,1 × 9,1 м ≈ 65 m² забудови і 2 поверхи, тобто розмір проходить.</span><span data-for="ua uad own">Дім 110 m² на два поверхи може вміститися в 70 m² забудови.</span><span data-for="pl">Дім на два поверхи може вміститися в 70 m² забудови. А дім Bory Home (121,5 m²) не вміщується, тож для нього цей шлях закритий відразу.</span> Проблема в заяві. Ти підписуєш, що будуєш <b>для власного житла</b>. За неправдиву заяву — від 6 місяців до 8 років (ст. 233 KK).</p>
         <p><b>Чи стосується це нас?</b> Так. План — купити, збудувати, продати. Тобто умова не виконана вже в день підпису.</p>
         <p><b>Чи можна взагалі продати такий дім?</b> Так, закон продаж не забороняє і строку не ставить. Якщо людина справді будувала для себе, а потім життя змінилося, це нормально. Але швидкий продаж після будови виглядає як доказ, що заява була неправдива.</p>
         <p><b>Що ще може піти не так:</b> нотаріус може відмовити в угоді, а нагляд (PINB) може почати справу про самобуд. Юристи тут сперечаються. Судового рішення саме про такий продаж я не знайшов.</p>
@@ -440,6 +445,7 @@ td.nw { white-space: nowrap }
       <li><b>Проєктант із польською ліцензією</b>: покажи йому wypis і план дому. Спитай, чи пройде через zgłoszenie і скільки коштує польський проєкт.</li>
       <li data-for="ua"><b>Письмова ціна від бригади</b> «все включено»: плита, тепловий насос, оздоблення, фактури, деревина C24 з CE, легальна робота в Польщі.</li>
       <li data-for="uad"><b>Письмова ціна від KBK Львів і Servus</b> з доставкою в Kacice: що входить, ПДВ, тепловий насос, оздоблення, деревина C24 з CE.</li>
+      <li data-for="own"><b>Письмова ціна</b> «все включено» від того, хто будує: плита, тепловий насос, інсталяції, оздоблення, ПДВ.</li>
       <li data-for="pl"><b>Письмова ціна від Bory Home і ще 1–2 польських фірм</b>: доставка, кран, оздоблення, ПДВ 8%, чи стане дім на ділянку.</li>
       <li data-for="kb"><b>Письмова пропозиція від Karpaty Bud</b> з доставкою в Kacice: що входить, ПДВ, тепловий насос, оздоблення, деревина C24 з CE.</li>
       <li><b>Земельна книга (KW) і клас землі</b>: власник, іпотеки, сервітути. Сусідні ділянки в реєстрі ще сільгоспземля (R); якщо 451/1 має клас ґрунту I–III, спитати в starostwo, чи потрібне рішення про виключення і плата.</li>
@@ -573,9 +579,10 @@ var PRESETS = {
   kb:   { plot: 95000, sale: 750000, m2: 5150, area: 108, reservePct: 10, extra: 4, note: "Проєкт «Мечта», 108 m², пакет «під ключ»: 6 077 500 грн ≈ 556k zł (ціна з сайту, 22.12.2026). Доставку в Польщу фірма не публікує, тому доставка, ПДВ, оздоблення і тепловий насос — моя оцінка. Реальний розкид разом: 0,80–1,10 млн zł." },
   ua:   { plot: 95000, sale: 750000, m2: 4500, area: 110, reservePct: 10, note: "Бригада з України, що вже працює в Польщі, легально і з фактурами. Плита, інсталяції, тепловий насос і оздоблення включені: 4 000–5 000 zł/m², моя оцінка." },
   uad:  { plot: 95000, sale: 750000, m2: 3640, area: 108, reservePct: 10, extra: 4, note: "Приклад: KBK Львів, «під ключ» від 39 800 грн/m² ≈ 3 640 zł (сайт, 22.12.2026). Площа 108 m², як у «Мечти». Доставки в Польщу на сайті немає, тому доставка, бригада і ПДВ — моя оцінка." },
-  pl:   { plot: 95000, sale: 750000, m2: 5290, area: 104, reservePct: 10, set: { finish: 120000, trucks: 30000 }, note: "Приклад: Bory Home, дім 104 m², стан deweloperski 549 900 zł з ПДВ (сайт, 22.12.2026). Тепловий насос і рекуперація вже в ціні. Доставка і кран окремо." }
+  pl:   { plot: 95000, sale: 750000, m2: 5290, area: 104, reservePct: 10, set: { finish: 120000, trucks: 30000 }, note: "Приклад: Bory Home, дім 104 m², стан deweloperski 549 900 zł з ПДВ (сайт, 22.12.2026). Тепловий насос і рекуперація вже в ціні. Доставка і кран окремо." },
+  own:  { plot: 95000, sale: 750000, m2: 4500, area: 110, reservePct: 10, note: "Твоя ціна за m², «все включено». Решта статей — мінімум. Орієнтир: українська бригада 4 000–5 000, польська фірма 6 400–8 600 zł/m²." }
 };
-var NAMES = { kb: "Karpaty Bud", ua: "Укр. бригада з Польщі", uad: "Укр. бригада з доставкою", pl: "Польська фірма" };
+var NAMES = { kb: "Karpaty Bud", ua: "Укр. бригада з Польщі", uad: "Укр. бригада з доставкою", pl: "Польська фірма", own: "Свій варіант" };
 var cur = "kb";
 // Show only the parts that belong to the chosen option and open its key details
 function showOption(name) {
@@ -663,8 +670,8 @@ var U = {
 };
 function bill(r, sale) {
   var th = function (n) { return fmt(Math.round(n / 1000) * 1000); }, v = function (id) { return val("i-" + id); }, h = "";
-  var firm = FIRMS[cur], sums = { firm: 0, src: 0, est: 0 };
-  var label = { firm: firm ? firm.name : "", src: "є джерело", est: "моя оцінка" }, color = { firm: "firm", src: "src", est: "warn" };
+  var firm = FIRMS[cur], sums = { firm: 0, own: 0, src: 0, est: 0 };
+  var label = { firm: firm ? firm.name : "", own: "твоя ціна", src: "є джерело", est: "моя оцінка" }, color = { firm: "firm", own: "firm", src: "src", est: "warn" };
   // "світло 3k · вода 4k": only the parts that are not zero
   var parts = function (list) { return list.filter(function (p) { return p[1] > 0; }).map(function (p) { return p[0] + " " + (p[1] < 1000 ? fmt(p[1]) : k(p[1])); }).join(" · "); };
   var links = function (src) { return src.length ? "<small>Джерело: " + src.map(function (s) { return "<a href='" + s[0] + "' target='_blank' rel='noopener'>" + s[1] + "</a>"; }).join(" · ") + "</small>" : ""; };
@@ -674,7 +681,8 @@ function bill(r, sale) {
   if (firm) {
     var full = firm.parts[firm.parts.length - 1][2], prev = 0;
     firm.parts.forEach(function (p) { add(p[0], p[1], r.house * (p[2] - prev) / full, "firm", firm.src); prev = p[2]; });
-  } else add("Дім під ключ, усе включено", val("s-area") + " m² × " + fmt(val("s-m2")) + ". Письмової ціни від бригади ще немає. Польські фірми: в середньому 6 410 zł/m²", r.house, "est", [U.frame]);
+  } else if (cur === "own") add("Дім під ключ, усе включено", val("s-area") + " m² × " + fmt(val("s-m2")), r.house, "own");
+  else add("Дім під ключ, усе включено", val("s-area") + " m² × " + fmt(val("s-m2")) + ". Письмової ціни від бригади ще немає. Польські фірми: в середньому 6 410 zł/m²", r.house, "est", [U.frame]);
   if (cur === "kb") add("Тепловий насос і рекуперація", "доплата за їхній пакет з насосом: +3 100 грн/m². Окремої ціни для «Мечти» немає", v("hp"), "firm", [U.premium]);
   else add("Тепловий насос і рекуперація", "сам насос з монтажем: 25–50k", v("hp"), "src", [U.pump]);
   add("Оздоблення", "підлоги, плитка, фарба, сантехніка, двері. Виходить " + Math.round(v("finish") / (val("s-area") || 1)).toLocaleString("uk-UA") + " zł/m²; ринок: найдешевше 1 000–1 500, середнє 1 500–2 500", v("finish"), "src", [U.finish]);
@@ -691,7 +699,7 @@ function bill(r, sale) {
   if (r.pit + r.vat > 0) li("Податки", "", "−" + th(r.pit + r.vat));
   li(r.net >= 0 ? "Залишиться тобі" : "Збиток", "", (r.net < 0 ? "−" : "") + th(Math.abs(r.net)), r.net >= 0 ? "res-good" : "res-bad");
   $("bill").innerHTML = h;
-  $("who").innerHTML = ["firm", "src", "est"].filter(function (x) { return sums[x] > 0; }).map(function (x) { return "<span><span class='chip " + color[x] + "'>" + label[x] + "</span> <b>" + th(sums[x]) + "</b></span>"; }).join("");
+  $("who").innerHTML = ["firm", "own", "src", "est"].filter(function (x) { return sums[x] > 0; }).map(function (x) { return "<span><span class='chip " + color[x] + "'>" + label[x] + "</span> <b>" + th(sums[x]) + "</b></span>"; }).join("");
 }
 
 function tile(id, v, n, cls) { var t = $(id); t.className = "tile " + (cls || ""); t.querySelector(".v").textContent = v; if (n !== null) t.querySelector(".n").textContent = n; }
@@ -734,7 +742,6 @@ function apply(name) {
   $("t-pit").checked = true; $("t-vat").checked = false;
   document.querySelectorAll(".presets button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.p === name)); });
   $("presetNote").textContent = p.note;
-  $("h-m2").textContent = p.extra ? "Ціна фірми «під ключ». Чого в ній немає (насос, оздоблення, доставка, ПДВ) — окремими рядками нижче." : name === "pl" ? "Ціна Bory Home з ПДВ і тепловим насосом. Оздоблення і доставка — окремими рядками нижче." : "Разом з плитою, інсталяціями, тепловим насосом, оздобленням і ПДВ 8%. Ринок 2026: 4 200–7 000.";
   render();
 }
 
