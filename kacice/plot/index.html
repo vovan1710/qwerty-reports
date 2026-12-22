@@ -63,6 +63,14 @@ footer { color: var(--muted); font-size: 13px; margin-top: 30px }
 .optbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 10px 0 0 !important }
 .optbar + .tiles { margin-top: 4px }
 [hidden] { display: none !important }
+.bill { list-style: none; margin: 0; padding: 0 }
+.bill li { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line) }
+.bill b, .bill .sum { font-variant-numeric: tabular-nums; white-space: nowrap }
+.bill small { display: block; color: var(--muted); font-size: 13px }
+.bill .sub2 { font-weight: 650; background: var(--bg); padding: 8px 10px; margin: 0 -10px }
+.bill .total { font-size: 20px; font-weight: 700; border-top: 2px solid var(--fg); border-bottom: 0; padding-top: 12px }
+.bill .miss .sum { color: var(--bad); font-weight: 600 }
+.bill .res-good { color: var(--good); font-weight: 700 } .bill .res-bad { color: var(--bad); font-weight: 700 }
 /* calculator */
 .calc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
@@ -173,15 +181,18 @@ td.nw { white-space: nowrap }
     </details>
   </div>
 
-  <h2>Дім: скільки він коштує в цьому варіанті</h2>
-  <div class="card scroll" style="padding:4px 14px 10px">
+  <h2>Усі витрати списком</h2>
+  <div class="card" style="padding:10px 14px">
+    <ul class="bill" id="bill"></ul>
+    <p class="muted small" style="margin:8px 0 0">Суми округлені до тисячі. Список рахується з калькулятора: зміниш повзунок, зміниться і він.</p>
+  </div>
+
+  <h2>Дім: що важливо знати</h2>
+  <div class="card scroll" data-for="plan ua low mid high" style="padding:4px 14px 10px">
     <table>
-      <thead><tr><th>Хто будує і що входить</th><th class="num">zł/m²</th><th class="num">108–110 m²</th></tr></thead>
+      <thead><tr><th>Для порівняння: хто будує і що входить</th><th class="num">за 1 m²</th><th class="num">за весь дім</th></tr></thead>
       <tbody>
-        <tr data-for="kb plan" class="hl"><td><b>Karpaty Bud «Мечта», 108 m²: «Каркас»</b> (фундамент, каркас, дах; без вікон і утеплення)</td><td class="num">2 065</td><td class="num">223k</td></tr>
-        <tr data-for="kb" class="hl"><td><b>Karpaty Bud «Мечта»: «Каркас +»</b> (плюс утеплення, фасад, вікна, двері)</td><td class="num">3 547</td><td class="num">383k</td></tr>
-        <tr data-for="kb" class="hl"><td><b>Karpaty Bud «Мечта»: «Під ключ»</b> (плюс електрика, електрокотел, труби, гіпсокартон)</td><td class="num">5 149</td><td class="num">556k</td></tr>
-        <tr data-for="kb" class="hl"><td><b>Те саме в Польщі, готове для життя</b> (плюс доставка, ПДВ, насос, оздоблення; оцінка)</td><td class="num"><b>~7 300</b></td><td class="num"><b>~793k</b></td></tr>
+        <tr data-for="plan"><td><b>Karpaty Bud «Мечта», 108 m²: «Каркас»</b> (фундамент, каркас, дах; без вікон і утеплення)</td><td class="num">2 065</td><td class="num">223k</td></tr>
         <tr data-for="plan"><td>План з чату: 50–55k USD (курс NBP 21.12.2026: 4,142)</td><td class="num">1 880–2 070</td><td class="num">207–228k</td></tr>
         <tr data-for="plan ua"><td>Українська фірма в Україні: коробка (каркас, дах, вікна)</td><td class="num">1 550–2 000</td><td class="num">170–220k</td></tr>
         <tr data-for="ua"><td>Українська фірма в Україні: «під ключ» за українським стандартом (без плити і теплового насоса)</td><td class="num">2 400–4 500</td><td class="num">265–495k</td></tr>
@@ -649,6 +660,35 @@ function breakEven() {
   return hi;
 }
 
+function bill(r, sale) {
+  var th = function (n) { return fmt(Math.round(n / 1000) * 1000); }, v = function (id) { return val("i-" + id); }, plan = cur === "plan", h = "";
+  var li = function (name, note, sum, cls) { h += "<li class='" + (cls || "") + "'><span>" + name + (note ? "<small>" + note + "</small>" : "") + "</span><span class='sum'>" + sum + "</span></li>"; };
+  var add = function (name, note, n) { if (n > 0) li(name, note, th(n)); else if (plan) li(name, note, "забули", "miss"); };
+  add("Ділянка з оформленням", "ціна, податок 2%, нотаріус, документи", r.g["Ділянка"]);
+  if (cur === "kb") {
+    // Shares of the three "Мечта" packages: 2 437 540 / 4 186 080 / 6 077 500 UAH
+    var a = r.house * 2437540 / 6077500, b = r.house * 4186080 / 6077500;
+    add("Каркас дому", "фундамент, дерев'яний каркас, дах", a);
+    add("Утеплення, фасад, вікна, двері", "", b - a);
+    add("Електрика, труби, електрокотел, гіпсокартон", "", r.house - b);
+    li("Дім від Karpaty Bud", "сума трьох рядків вище", th(r.house), "sub2");
+    add("Оздоблення", "підлоги, плитка, фарба, сантехніка, двері · оцінка", v("finish"));
+    add("Тепловий насос і рекуперація", "оцінка", v("hp"));
+    add("Доставка: фури і митниця", "оцінка", v("trucks"));
+    add("Житло і дорога бригади", "оцінка", v("crew"));
+    add("Польський ПДВ на дім", "оцінка", r.impVat);
+  } else add(plan ? "Дім (насправді це ціна коробки)" : "Дім під ключ", val("s-area") + " m² × " + fmt(val("s-m2")), r.house);
+  add("Світло, вода, септик, заїзд, паркан", "", r.g["Комунікації і двір"]);
+  add("Проєкт, мапа, геологія, керівник будови", "", r.g["Проєкт і нагляд"]);
+  add("Резерв на непередбачене", v("reservePct") ? v("reservePct") + "% від дому" : "", r.reserve);
+  add("Продаж і кредит", "реклама, агент, відсотки", r.g["Продаж"]);
+  li("РАЗОМ", "", th(r.cost), "total");
+  li("Продаж дому", "", th(sale));
+  if (r.pit + r.vat > 0) li("Податки", "", "−" + th(r.pit + r.vat));
+  li(r.net >= 0 ? "Залишиться тобі" : "Збиток", plan ? "на папері, бо частину витрат забули" : "", (r.net < 0 ? "−" : "") + th(Math.abs(r.net)), r.net >= 0 ? "res-good" : "res-bad");
+  $("bill").innerHTML = h;
+}
+
 function tile(id, v, n, cls) { var t = $(id); t.className = "tile " + (cls || ""); t.querySelector(".v").textContent = v; if (n !== null) t.querySelector(".n").textContent = n; }
 
 function render() {
@@ -669,6 +709,7 @@ function render() {
   var mln = r.cost >= 1e6 ? (r.cost / 1e6).toLocaleString("uk-UA", { maximumFractionDigits: 2 }) + " млн zł" : k(r.cost) + " zł";
   tile("t-cost", "≈ " + mln, NAMES[cur] + " · разом з ділянкою", r.net >= 0 ? "" : "bad");
   tile("t-net", (r.net >= 0 ? "≈ +" : "≈ −") + k(Math.abs(r.net)) + " zł", "при продажу за " + k(sale) + (cur === "plan" ? " · на папері, витрати неповні" : ""), cur === "plan" ? "warn" : r.net >= 100000 ? "good" : r.net >= 0 ? "warn" : "bad");
+  bill(r, sale);
   var bar = "", leg = "";
   for (var key in r.g) { if (!r.g[key]) continue; var p = r.cost ? r.g[key] / r.cost * 100 : 0; bar += "<span title='" + key + ": " + fmt(r.g[key]) + "' style='width:" + p + "%;background:" + COLORS[key] + "'></span>"; leg += "<span><i style='background:" + COLORS[key] + "'></i>" + key + " " + k(r.g[key]) + "</span>"; }
   $("bar").innerHTML = bar; $("legend").innerHTML = leg;
